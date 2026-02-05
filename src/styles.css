@@ -1,0 +1,285 @@
+/* ================= GLOBAL RESET & BASE ================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  font-family: "Comic Sans MS", "Trebuchet MS", sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #fff; /* neutral base */
+  transition: background 0.5s ease;
+  overflow: hidden;
+}
+
+/* ================= GAME CONTAINER ================= */
+.game {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 32px;
+  padding: 32px;
+  border-radius: 0;
+  transition: background 0.6s ease, box-shadow 0.6s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ----------------- CONTROLS ----------------- */
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+  z-index: 2; /* above star layers */
+}
+
+.controls select,
+.controls input[type="checkbox"] {
+  cursor: pointer;
+}
+
+.controls label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: bold;
+}
+
+/* ================= BOARD ================= */
+.game-board {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 2; /* above star layers */
+}
+
+.board-row {
+  display: flex;
+}
+
+/* ================= SQUARES ================= */
+.square {
+  width: 90px;
+  height: 90px;
+  margin: 6px;
+  border-radius: 18px;
+  border: none;
+  font-size: 2.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.4s ease;
+}
+
+/* ================= STATUS ================= */
+.status {
+  margin-bottom: 16px;
+  font-size: 1.4rem;
+  font-weight: bold;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  z-index: 2;
+}
+
+/* ================= GAME INFO / MOVES ================= */
+.game-info {
+  max-height: 320px;
+  overflow-y: auto;
+  z-index: 2;
+}
+
+.game-info ol {
+  padding-left: 0;
+  list-style: none;
+}
+
+.game-info li {
+  margin-bottom: 10px;
+}
+
+.game-info button {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* ================= THEMES ================= */
+
+/* ----- EASY / SYLVEON ----- */
+.game.easy {
+  background: linear-gradient(135deg, #ffd6e8, #fbe4ff);
+  box-shadow: 0 0 40px rgba(255, 170, 220, 0.8);
+}
+
+.game.easy .square {
+  background: linear-gradient(145deg, #ffb7d5, #ffdff1);
+  box-shadow: 0 6px 12px rgba(255, 120, 180, 0.4),
+    inset 0 -4px 6px rgba(255, 255, 255, 0.6);
+  color: #8a2d5e;
+}
+
+.game.easy .square:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 10px 20px rgba(255, 120, 180, 0.6),
+    inset 0 -4px 6px rgba(255, 255, 255, 0.7);
+}
+
+.game.easy .status {
+  color: #b0307a;
+}
+
+.game.easy .play-again {
+  margin: 6px;
+  padding: 20px;
+  border-radius: 18px;
+  border: none;
+  font-size: 2.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  background: linear-gradient(145deg, #ffb7d5, #ffdff1);
+  box-shadow: 0 6px 12px rgba(255, 120, 180, 0.4),
+    inset 0 -4px 6px rgba(255, 255, 255, 0.6);
+  color: #8a2d5e;
+}
+
+/* ----- NORMAL / VAPOREON ----- */
+.game.normal {
+  background: linear-gradient(135deg, #b9f3ff, #e0fcff);
+  box-shadow: 0 0 40px rgba(120, 200, 255, 0.8);
+}
+
+.game.normal .square {
+  background: linear-gradient(145deg, #9ee7ff, #c3f0ff);
+  box-shadow: 0 6px 12px rgba(80, 180, 255, 0.4),
+    inset 0 -4px 6px rgba(255, 255, 255, 0.4);
+  color: #045d75;
+}
+
+.game.normal .square:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 10px 20px rgba(80, 180, 255, 0.6),
+    inset 0 -4px 6px rgba(255, 255, 255, 0.5);
+}
+
+.game.normal .status {
+  color: #01627a;
+}
+
+.game.normal .play-again {
+  margin: 6px;
+  padding: 20px;
+  border-radius: 18px;
+  border: none;
+  font-size: 2.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  background: linear-gradient(145deg, #9ee7ff, #c3f0ff);
+  box-shadow: 0 6px 12px rgba(80, 180, 255, 0.4),
+    inset 0 -4px 6px rgba(255, 255, 255, 0.4);
+  color: #045d75;
+}
+
+/* ----- HARD / UMBREON ----- */
+.game.hard {
+  background: radial-gradient(circle at top, #2a1f3d, #0d0d18);
+  box-shadow: 0 0 40px rgba(160, 100, 255, 0.9);
+}
+
+/* Umbreon squares */
+.game.hard .square {
+  background: linear-gradient(145deg, #2b2b44, #3f2a5f);
+  color: #e6d9ff;
+}
+
+.game.hard .square:hover {
+  box-shadow: 0 0 18px rgba(180, 120, 255, 0.8),
+    inset 0 0 10px rgba(255, 255, 255, 0.1);
+}
+
+.game.hard .status {
+  color: #cfa9ff;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.game.hard .play-again {
+  margin: 6px;
+  padding: 20px;
+  border-radius: 18px;
+  border: none;
+  font-size: 2.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  background: linear-gradient(145deg, #2b2b44, #3f2a5f);
+  color: #e6d9ff;
+}
+
+/* ----- STARFIELD ----- */
+.game.hard::before,
+.game.hard::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-repeat: repeat;
+  animation: drift linear infinite;
+  opacity: 0.6;
+}
+
+/* tiny stars */
+.game.hard::before {
+  background-image: radial-gradient(1px 1px at 10% 20%, white, transparent),
+    radial-gradient(1px 1px at 80% 30%, white, transparent),
+    radial-gradient(1px 1px at 50% 70%, white, transparent),
+    radial-gradient(1px 1px at 20% 80%, white, transparent),
+    radial-gradient(1px 1px at 90% 90%, white, transparent);
+  background-size: 200px 200px;
+  animation-duration: 30s;
+}
+
+/* bigger stars */
+.game.hard::after {
+  background-image: radial-gradient(2px 2px at 40% 10%, white, transparent),
+    radial-gradient(2px 2px at 70% 60%, white, transparent),
+    radial-gradient(2px 2px at 15% 40%, white, transparent);
+  background-size: 300px 300px;
+  animation-duration: 60s;
+}
+
+/* star drift */
+@keyframes drift {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-200px);
+  }
+}
+
+/* ================= GAME INFO BUTTONS ================= */
+.game-info button {
+  background: linear-gradient(145deg, #ffc1e3, #ffe6f4);
+  color: #8a2d5e;
+}
+
+.game-info button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(255, 120, 180, 0.4);
+}
+
+.sprite-container {
+  width: 170;
+  height: 270;
+}
